@@ -65,27 +65,38 @@
 }
 
 /* Join page: hovering a gathering or huddle card gives its button a small wiggle to draw the eye.
-   Kept to ~1.5deg because the buttons are wide, so a bigger tilt swings their ends a lot. */
+   How much it tilts and grows comes from --nudge-deg / --nudge-scale, so each button can be tuned:
+   .cta-nudge is the house church buttons; .cta-nudge-sm is the gentler one for the small huddle cards. */
 @keyframes cta-nudge {
   0%,
   100% {
     transform: none;
   }
   15% {
-    transform: rotate(-1.5deg) scale(1.03);
+    transform: rotate(calc(var(--nudge-deg) * -1)) scale(var(--nudge-scale));
   }
   30% {
-    transform: rotate(1.5deg) scale(1.03);
+    transform: rotate(var(--nudge-deg)) scale(var(--nudge-scale));
   }
   45% {
-    transform: rotate(-1deg) scale(1.03);
+    transform: rotate(calc(var(--nudge-deg) * -0.6)) scale(var(--nudge-scale));
   }
   60% {
-    transform: rotate(0.75deg) scale(1.02);
+    transform: rotate(calc(var(--nudge-deg) * 0.4)) scale(calc((var(--nudge-scale) + 1) / 2));
   }
   75% {
-    transform: rotate(-0.25deg) scale(1.01);
+    transform: rotate(calc(var(--nudge-deg) * -0.15)) scale(calc((var(--nudge-scale) + 1) / 2));
   }
+}
+
+.cta-nudge {
+  --nudge-deg: 0.6deg;
+  --nudge-scale: 1.015;
+}
+
+.cta-nudge.cta-nudge-sm {
+  --nudge-deg: 0.3deg;
+  --nudge-scale: 1.01;
 }
 
 .group:hover .cta-nudge {

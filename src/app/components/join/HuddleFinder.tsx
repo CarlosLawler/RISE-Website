@@ -84,7 +84,7 @@ export default function HuddleFinder() {
                   <a
                     href="#connect"
                     onClick={() => prefillConnectForm({ kind: "huddle", option: h.formOption })}
-                    className="cta-nudge mt-auto inline-flex items-center justify-center rounded-lg bg-white px-3 py-1.5 font-display text-sm font-bold text-jaguar transition-colors hover:bg-gallery focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portage sm:py-2 sm:text-base"
+                    className="cta-nudge cta-nudge-sm mt-auto inline-flex items-center justify-center rounded-lg bg-white px-3 py-1.5 font-display text-sm font-bold text-jaguar transition-colors hover:bg-gallery focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portage sm:py-2 sm:text-base"
                   >
                     Ask About This Huddle
                   </a>
