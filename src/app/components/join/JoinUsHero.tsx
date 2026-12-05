@@ -77,14 +77,16 @@ export default function JoinUsHero() {
   }, []);
 
   return (
-    // Top padding clears the fixed nav bar (which is white over this section; see join/page.tsx).
+    // No top padding here: the photo runs up behind the fixed nav bar (white over this section; see
+    // join/page.tsx) so there's no strip of navy between them. The text column clears the bar itself.
     // --open starts at 1 so the first paint is already full screen.
-    <section ref={ref} id="join-hero" className="overflow-hidden bg-biscay pt-28 [--open:1]">
-      {/* Tablet+: at least 500px tall, plus however much more it takes to fill the screen, scaled by --open.
+    <section ref={ref} id="join-hero" className="overflow-hidden bg-biscay [--open:1]">
+      {/* Tablet+: at least 500px tall (plus 7rem behind the nav bar), plus however much more it takes to fill the screen, scaled by --open.
           The photo column stretches with it (bigger photo) and the text stays vertically centered. */}
-      <div className="mx-auto grid max-w-[1440px] md:min-h-[calc(500px+max(0px,100svh-7rem-500px)*var(--open))] md:grid-cols-[48%_52%]">
+      <div className="mx-auto grid max-w-[1440px] md:min-h-[calc(500px+7rem+max(0px,100svh-7rem-500px)*var(--open))] md:grid-cols-[48%_52%]">
         {/* Hero copy */}
-        <div className="relative z-10 flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:px-20">
+        {/* The extra 7rem of top padding clears the fixed nav bar */}
+        <div className="relative z-10 flex items-center px-6 pb-14 pt-42 sm:px-10 md:px-14 md:pb-20 md:pt-48 lg:px-20">
           <div className="max-w-xl font-body text-white">
             <p className="text-portage mb-3 text-xs font-semibold tracking-[0.24em] uppercase sm:text-sm">
               Join a House Church
