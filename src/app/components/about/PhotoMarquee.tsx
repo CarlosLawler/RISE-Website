@@ -20,7 +20,9 @@ export default function PhotoMarquee({ images, direction = "left" }: PhotoMarque
   const track = loop.concat(loop);
 
   return (
-    <div className="overflow-hidden">
+    // The vertical padding gives a hovered (enlarged) photo room so the row doesn't clip it; the
+    // matching negative margin keeps the rows spaced exactly as before.
+    <div className="-my-3 overflow-hidden py-3">
       <div
         className="marquee-track flex w-max"
         style={
@@ -34,7 +36,8 @@ export default function PhotoMarquee({ images, direction = "left" }: PhotoMarque
         {track.map((photo, idx) => (
           <div
             key={idx}
-            className="mr-6 w-64 shrink-0 overflow-hidden rounded-3xl bg-white shadow-sm sm:w-80"
+            // Hover: the photo grows slightly and lifts (shadow), in front of its neighbours
+            className="relative mr-6 w-64 shrink-0 overflow-hidden rounded-3xl bg-white shadow-sm transition-[scale,box-shadow] duration-500 ease-soft hover:z-10 hover:scale-105 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:scale-100 sm:w-80"
             style={{ aspectRatio: "16/10" }}
             aria-hidden={idx >= images.length}
           >

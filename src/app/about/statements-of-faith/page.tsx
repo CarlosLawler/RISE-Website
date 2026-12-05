@@ -54,7 +54,8 @@ export default function StatementsOfFaithPage() {
               <article
                 key={s.title}
                 id={statementSlug(s)}
-                className="scroll-mt-32 rounded-2xl border border-jaguar/10 bg-white p-8 shadow-sm lg:p-10"
+                // Hover: the card grows very slightly and lifts
+                className="scroll-mt-32 rounded-2xl border border-jaguar/10 bg-white p-8 shadow-sm transition-[scale,box-shadow] duration-500 ease-soft hover:scale-[1.015] hover:shadow-md motion-reduce:transition-none motion-reduce:hover:scale-100 lg:p-10"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mariner">
                   Statement {statementNumber(i)} / {statementsOfFaith.length}

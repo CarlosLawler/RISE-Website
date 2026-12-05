@@ -96,7 +96,7 @@ export default function StatementsOfFaith() {
                 {statementNumber(selected)}
               </span>
 
-              <div key={selected} className="fade-in relative flex-1">
+              <div key={selected} className="fade-in-slow relative flex-1">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mariner">
                   Statement {statementNumber(selected)} / {total}
                 </p>

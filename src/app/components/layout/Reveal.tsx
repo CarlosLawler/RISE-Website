@@ -6,12 +6,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 const DURATION_MS = 1200;
 const FADE_EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
 const DRIFT_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
-// How far below its final spot the content starts
-const DRIFT = "1rem";
+// Where the content starts relative to its final spot: a little below, or a little to the left
+const START_OFFSET = { below: "0 1rem", left: "-2.5rem 0" };
 
 /**
  * Fades its content in (and drifts it up slightly) the first time it scrolls into view.
- * `delay` (ms) staggers neighbouring items. Users who prefer reduced motion just see the content.
+ * `delay` (ms) staggers neighbouring items; `from="left"` slides it in from the left instead of from below. Users who prefer reduced motion just see the content.
  *
  * The hidden state is set with inline styles and fully removed once shown, so a revealed wrapper has
  * no opacity/translate left on it. That matters: those would create a new stacking context and could
@@ -20,10 +20,12 @@ const DRIFT = "1rem";
 export default function Reveal({
   children,
   delay = 0,
+  from = "below",
   className,
 }: {
   children: ReactNode;
   delay?: number;
+  from?: keyof typeof START_OFFSET;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -59,7 +61,7 @@ export default function Reveal({
           ? {
               transition: `opacity ${DURATION_MS}ms ${FADE_EASING} ${delay}ms, translate ${DURATION_MS}ms ${DRIFT_EASING} ${delay}ms`,
             }
-          : { opacity: 0, translate: `0 ${DRIFT}` }
+          : { opacity: 0, translate: START_OFFSET[from] }
       }
     >
       {children}
