@@ -38,12 +38,15 @@ const photos: Photo[] = [
 export default function HomeConnectCTA() {
   return (
     <section aria-labelledby="connect-heading" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-        {/* Text */}
-        <div className="font-body text-biscay">
+      {/* No grid gap: the collage's negative margin pulls it over the edge of the card instead */}
+      <div className="mx-auto grid max-w-6xl items-center px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
+        {/* Text card. z-[1] keeps it above the collage's background circle, while the photos (z-1 to z-4,
+            and later in the page) still sit on top of it. The extra padding on the overlapped side
+            (bottom on phones, right on desktop) keeps the photos off the text. */}
+        <div className="relative z-[1] rounded-3xl bg-white p-8 pb-16 font-body text-biscay shadow-xl ring-1 ring-black/5 sm:p-10 sm:pb-20 lg:pb-10 lg:pr-20">
           <h2
             id="connect-heading"
-            className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+            className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl"
           >
             Get Connected.
             <br /> Join the Family.
@@ -61,7 +64,8 @@ export default function HomeConnectCTA() {
         </div>
 
         {/* Scrapbook collage: every photo is positioned in percentages, so it scales down on phones */}
-        <div className="relative mx-auto aspect-[6/5] w-full max-w-2xl">
+        {/* Negative margin slides the collage over the card: up onto its bottom on phones, onto its right side on desktop */}
+        <div className="relative mx-auto -mt-10 aspect-[6/5] w-full max-w-2xl sm:-mt-14 lg:mt-0 lg:-ml-16">
           <div aria-hidden className="absolute -right-[6%] -top-[8%] size-[62%] rounded-full bg-portage/50" />
 
           {/* Small hand-drawn accent marks */}
