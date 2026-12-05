@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import {
   ArrowLeft,
@@ -22,7 +22,6 @@ type TabId = "house-churches" | "huddles";
 type Tab = {
   id: TabId;
   label: string;
-  heading: string;
   linkLabel: string;
   icon: LucideIcon;
 };
@@ -31,14 +30,12 @@ const tabs: Tab[] = [
   {
     id: "house-churches",
     label: "House Churches",
-    heading: "Explore House Churches",
     linkLabel: "Explore House Churches",
     icon: House,
   },
   {
     id: "huddles",
     label: "Discipleship Huddles",
-    heading: "Explore Discipleship Huddles",
     linkLabel: "Explore Huddles",
     icon: UsersRound,
   },
@@ -70,16 +67,10 @@ function HouseChurchList() {
   );
 }
 
-function SectionHeading({ id, children, size }: { id?: string; children: string; size: "lg" | "md" }) {
+function SectionHeading({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <div>
-      <h2
-        id={id}
-        className={[
-          "font-display font-bold tracking-tight text-jaguar",
-          size === "lg" ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl",
-        ].join(" ")}
-      >
+      <h2 id={id} className="font-display text-4xl font-bold tracking-tight text-jaguar sm:text-5xl lg:text-6xl">
         {children}
       </h2>
       <span aria-hidden="true" className="mt-3 block h-1.5 w-20 rounded-full bg-mariner/70 sm:w-24" />
@@ -218,12 +209,31 @@ export default function Churches() {
     <section
       id="gatherings"
       aria-labelledby="gatherings-heading"
-      className="w-full scroll-mt-24 px-5 py-16 font-body sm:px-8 lg:px-12"
+      className="w-full scroll-mt-8 px-5 py-8 font-body sm:px-8 lg:px-12"
     >
-      {/* id="huddles" is the scroll target for "Find a Huddle" links (same spot as the section top) */}
-      <div id="huddles" className="mx-auto max-w-6xl scroll-mt-40">
-        <SectionHeading id="gatherings-heading" size="lg">
-          Find Your Community
+      {/* Both links land with "Find Your Community" just under the compact (3rem) nav bar:
+          #gatherings stops 2rem down (scroll-mt-8) and its 2rem top padding adds the rest; id="huddles"
+          sits after that padding, so scroll-mt-16 (4rem) puts it in the same spot. */}
+      <div id="huddles" className="mx-auto max-w-6xl scroll-mt-16">
+        <SectionHeading id="gatherings-heading">
+          Find Your Community –{" "}
+          {/* Both tab names share one grid cell and cross-fade, so the cell is always as wide as the
+              longer name. That keeps the heading wrapping the same way in both modes, so nothing
+              below it jumps when switching tabs. */}
+          <span className="inline-grid">
+            {tabs.map(({ id, label }) => (
+              <span
+                key={id}
+                aria-hidden={id !== activeId}
+                className={[
+                  "col-start-1 row-start-1 text-mariner transition-opacity duration-300 motion-reduce:transition-none",
+                  id === activeId ? "opacity-100" : "opacity-0",
+                ].join(" ")}
+              >
+                {label}
+              </span>
+            ))}
+          </span>
         </SectionHeading>
 
         {/* Toggle slider */}
@@ -264,18 +274,23 @@ export default function Churches() {
           id={`panel-${activeTab.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${activeTab.id}`}
-          className="mt-10"
+          // --map-h: the huddle map's height on desktop (used in HuddleFinder.tsx). It shrinks on shorter
+          // windows (never past 31.5rem, never under 18rem) so the switch link below stays on screen while
+          // "Find Your Community" is at the top of the window. The subtracted amount is everything else in
+          // that view: the space above the map, the map's caption, and the link. The heading wraps to two
+          // lines below xl, so lg subtracts more.
+          className="mt-6 lg:[--map-h:min(31.5rem,max(18rem,calc(100svh-27rem)))] xl:[--map-h:min(31.5rem,max(18rem,calc(100svh-23rem)))]"
         >
-          <SectionHeading size="md">{activeTab.heading}</SectionHeading>
-
-          <div className="mt-6">
+          {/* On desktop both tabs' content is at least as tall as the huddle map card (map + 2.5rem caption
+              + 2px border), so the switch link sits in the same spot in both modes */}
+          <div className="lg:min-h-[calc(var(--map-h)+2.5rem+2px)]">
             {activeId === "house-churches" ? <HouseChurchList /> : <HuddleFinder />}
           </div>
 
           <button
             type="button"
             onClick={() => setActiveId(otherTab.id)}
-            className="mt-8 inline-flex items-center gap-2 font-display text-lg font-bold text-jaguar underline underline-offset-4 transition-colors hover:text-mariner"
+            className="mt-6 inline-flex items-center gap-2 font-display text-lg font-bold text-jaguar underline underline-offset-4 transition-colors hover:text-mariner"
           >
             {activeIndex === 0 ? null : <ArrowLeft aria-hidden="true" className="size-5" />}
             {otherTab.linkLabel}
