@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
@@ -12,6 +13,11 @@ const linkColors = {
   dark: "text-white hover:bg-white/20 focus-visible:bg-white/20 focus-visible:outline-white",
   light: "text-biscay hover:bg-biscay/10 focus-visible:bg-biscay/10 focus-visible:outline-biscay",
 };
+// The current page's link is underlined, in the same color as its text (decoration defaults to currentColor)
+const currentClass = "underline decoration-2 underline-offset-[6px]";
+const isCurrent = (pathname: string, href: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
 // Shared timing so the bar, emblem, and titles all move together (and stay still for reduced-motion users)
 const ease = "duration-500 ease-in-out motion-reduce:transition-none";
 
@@ -53,7 +59,13 @@ export default function NavBar({ lightOverId }: { lightOverId?: string } = {}) {
     };
   }, [lightOverId]);
 
+  const pathname = usePathname();
   const linkClass = `${linkBase} ${light ? linkColors.light : linkColors.dark}`;
+  // Props for a link to one of the site's pages: underlined (and announced as the current page) when you're on it
+  const pageLink = (href: string) =>
+    isCurrent(pathname, href)
+      ? { href, "aria-current": "page" as const, className: `${linkClass} ${currentClass}` }
+      : { href, className: linkClass };
 
   return (
     <div
@@ -147,12 +159,9 @@ export default function NavBar({ lightOverId }: { lightOverId?: string } = {}) {
           </span>
         </Link>
         <div className="flex items-center gap-0 lg:gap-4">
-          <Link href="/" className={linkClass}>
-            Home
-          </Link>
-          <Link href="/about" className={linkClass}>
-            About
-          </Link>
+          {/* About stays underlined on its sub-pages too (e.g. /about/statements-of-faith) */}
+          <Link {...pageLink("/")}>Home</Link>
+          <Link {...pageLink("/about")}>About</Link>
           {/* Opens in the Church Center pop-up (script loaded in app/layout.tsx). If that script hasn't
               loaded, it falls back to opening the giving page in a new tab. */}
           <a
@@ -166,13 +175,17 @@ export default function NavBar({ lightOverId }: { lightOverId?: string } = {}) {
           </a>
           <a
             href="/join"
+            aria-current={isCurrent(pathname, "/join") ? "page" : undefined}
             className={[
               `ml-2 whitespace-nowrap rounded-xl px-3 sm:ml-3 py-1.5 text-sm font-semibold shadow transition-[padding,background-color,color] hover:opacity-90 sm:px-4 sm:text-base lg:px-6 lg:text-lg ${ease}`,
               // Inverted on the light bar so it still stands out
               light ? "bg-biscay text-white" : "bg-white text-biscay",
               // Slimmer in the compact bar so it doesn't touch the bar's edges
               scrolled ? "sm:py-1" : "sm:py-2",
-            ].join(" ")}
+              isCurrent(pathname, "/join") && currentClass,
+            ]
+              .filter(Boolean)
+              .join(" ")}
           >
             Join Us
           </a>
