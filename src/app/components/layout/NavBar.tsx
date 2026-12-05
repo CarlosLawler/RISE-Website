@@ -91,10 +91,13 @@ export default function NavBar() {
           <Link href="/about" className={linkClass}>
             About
           </Link>
+          {/* Opens in the Church Center pop-up (script loaded in app/layout.tsx). If that script hasn't
+              loaded, it falls back to opening the giving page in a new tab. */}
           <a
             href="https://risedn.churchcenter.com/giving"
             target="_blank"
             rel="noopener noreferrer"
+            data-open-in-church-center-modal="true"
             className={linkClass}
           >
             Give
