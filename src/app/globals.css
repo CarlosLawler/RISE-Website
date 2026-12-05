@@ -25,6 +25,42 @@
   --font-body: var(--font-barlow);
 }
 
+/* Home "Get Connected" photos: on hover, grow a touch and wiggle like a real photo, then settle back.
+   Uses transform, which stacks on top of each photo's own tilt (Tailwind's rotate-* sets "rotate"). */
+@keyframes photo-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.04) rotate(-2deg);
+  }
+  40% {
+    transform: scale(1.05) rotate(1.75deg);
+  }
+  60% {
+    transform: scale(1.05) rotate(-1deg);
+  }
+  80% {
+    transform: scale(1.03) rotate(0.5deg);
+  }
+}
+
+.photo-shake {
+  transition: box-shadow 200ms ease-out;
+}
+
+.photo-shake:hover {
+  animation: photo-shake 650ms ease-in-out;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-shake:hover {
+    animation: none;
+  }
+}
+
 /* Rolling photo rows (About page) */
 @keyframes marquee {
   from {

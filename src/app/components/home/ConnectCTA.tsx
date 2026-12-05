@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "../layout/Reveal";
 
 type Photo = {
   src: string;
@@ -38,8 +39,11 @@ const photos: Photo[] = [
 export default function HomeConnectCTA() {
   return (
     <section aria-labelledby="connect-heading" className="relative overflow-hidden">
-      {/* No grid gap: the collage's negative margin pulls it over the edge of the card instead */}
-      <div className="mx-auto grid max-w-6xl items-center px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
+      {/* No grid gap: the collage's negative margin pulls it over the edge of the card instead.
+          The card and collage fade in on scroll together, as one Reveal: fading them separately would
+          make the browser layer the fading collage as one group under the card, so the photos would
+          only jump in front of the card once the fade finished. */}
+      <Reveal className="mx-auto grid max-w-6xl items-center px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
         {/* Text card. z-[1] keeps it above the collage's background circle, while the photos (z-1 to z-4,
             and later in the page) still sit on top of it. The extra padding on the overlapped side
             (bottom on phones, right on desktop) keeps the photos off the text. */}
@@ -57,7 +61,8 @@ export default function HomeConnectCTA() {
           </p>
           <Link
             href="/join"
-            className="mt-8 inline-block rounded-full bg-mariner px-8 py-3 font-semibold text-white shadow transition-colors hover:bg-biscay focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mariner"
+            // Hover: lifts and grows slightly
+            className="mt-8 inline-block rounded-full bg-mariner px-8 py-3 font-semibold text-white shadow transition-[translate,scale,box-shadow,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-lg motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 hover:bg-biscay focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mariner"
           >
             Get Connected
           </Link>
@@ -85,7 +90,9 @@ export default function HomeConnectCTA() {
           {photos.map((p) => (
             <figure
               key={p.src}
-              className={`absolute bg-white p-[1.5%] shadow-xl ring-1 ring-black/5 ${p.className}`}
+              // photo-shake (globals.css): on hover the photo grows a touch and wiggles, then settles back.
+              // hover:z-[6] brings it in front of the other photos (and the accent marks) while it moves.
+              className={`photo-shake absolute bg-white p-[1.5%] shadow-xl ring-1 ring-black/5 hover:z-[6] ${p.className}`}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image
@@ -99,7 +106,7 @@ export default function HomeConnectCTA() {
             </figure>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
