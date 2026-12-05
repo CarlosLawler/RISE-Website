@@ -135,7 +135,7 @@ export type Huddle = {
   zip: string;
   approxLat: number;
   approxLng: number;
-  /** Size of the circle on the map. Optional, defaults to 1200. */
+  /** Size of the circle on the map. Optional, defaults to 600. */
   radiusMeters?: number;
   /** A file in the /public folder, starting with "/" */
   imageSrc: string;
@@ -143,7 +143,7 @@ export type Huddle = {
   imageAlt: string;
 };
 
-export const DEFAULT_HUDDLE_RADIUS_METERS = 1200;
+export const DEFAULT_HUDDLE_RADIUS_METERS = 600;
 
 export const huddles: Huddle[] = [
   {
@@ -157,7 +157,7 @@ export const huddles: Huddle[] = [
     zip: "43201",
     approxLat: 39.998,
     approxLng: -83.007,
-    radiusMeters: 1200,
+    radiusMeters: 600,
     imageSrc: "/riseConnect3.JPG",
     imageAlt: "A group reading the Bible together in a living room",
   },
