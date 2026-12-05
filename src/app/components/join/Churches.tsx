@@ -218,10 +218,12 @@ export default function Churches() {
     <section
       id="gatherings"
       aria-labelledby="gatherings-heading"
-      className="w-full scroll-mt-24 px-5 py-16 font-body sm:px-8 lg:px-12"
+      className="w-full px-5 py-16 font-body sm:px-8 lg:px-12"
     >
-      {/* id="huddles" is the scroll target for "Find a Huddle" links (same spot as the section top) */}
-      <div id="huddles" className="mx-auto max-w-6xl scroll-mt-40">
+      {/* Both links land with "Find Your Community" just under the compact (3rem) nav bar:
+          #gatherings scrolls the section top to the top of the screen, and its 4rem top padding is the
+          offset; id="huddles" sits after that padding, so scroll-mt-16 (4rem) puts it in the same spot. */}
+      <div id="huddles" className="mx-auto max-w-6xl scroll-mt-16">
         <SectionHeading id="gatherings-heading" size="lg">
           Find Your Community
         </SectionHeading>
