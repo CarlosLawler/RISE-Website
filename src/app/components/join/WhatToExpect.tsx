@@ -7,6 +7,7 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
+import Reveal from "../layout/Reveal";
 
 type Expectation = {
   title: string;
@@ -55,7 +56,7 @@ export default function WhatToExpect() {
       className="scroll-mt-24 px-5 py-16 font-body text-biscay sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <h2
             id="what-to-expect-heading"
             className="font-display text-4xl font-bold tracking-tight text-mariner sm:text-5xl"
@@ -67,31 +68,33 @@ export default function WhatToExpect() {
             House church is an intentional time of worship, biblical teaching,
             prayer, and life together—shared in the warmth of a home.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-4 min-[430px]:grid-cols-2 lg:grid-cols-5 lg:gap-5">
           {expectations.map(
-            ({ title, description, icon: Icon }) => (
-              <article
-                key={title}
-                className="flex min-h-72 flex-col items-center rounded-2xl border border-gallery bg-white px-5 py-7 text-center shadow-[0_8px_25px_rgba(18,50,95,0.09)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(18,50,95,0.14)] sm:px-6"
-              >
-                <div className="flex size-20 shrink-0 items-center justify-center rounded-full bg-wildsand text-biscay">
-                  <Icon
-                    aria-hidden="true"
-                    className="size-11"
-                    strokeWidth={1.7}
-                  />
-                </div>
+            ({ title, description, icon: Icon }, i) => (
+              // Cards fade in on scroll one after another. flex: lets the card fill the grid cell's height.
+              <Reveal key={title} delay={i * 120} className="flex">
+                <article
+                  className="flex min-h-72 flex-1 flex-col items-center rounded-2xl border border-gallery bg-white px-5 py-7 text-center shadow-[0_8px_25px_rgba(18,50,95,0.09)] transition-[translate,scale,box-shadow] duration-300 ease-soft hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_18px_40px_rgba(18,50,95,0.18)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 sm:px-6"
+                >
+                  <div className="flex size-20 shrink-0 items-center justify-center rounded-full bg-wildsand text-biscay">
+                    <Icon
+                      aria-hidden="true"
+                      className="size-11"
+                      strokeWidth={1.7}
+                    />
+                  </div>
 
-                <h3 className="mt-5 font-display text-xl font-bold leading-tight text-mariner">
-                  {title}
-                </h3>
+                  <h3 className="mt-5 font-display text-xl font-bold leading-tight text-mariner">
+                    {title}
+                  </h3>
 
-                <p className="mt-3 text-sm leading-6 text-biscay sm:text-base lg:text-sm">
-                  {description}
-                </p>
-              </article>
+                  <p className="mt-3 text-sm leading-6 text-biscay sm:text-base lg:text-sm">
+                    {description}
+                  </p>
+                </article>
+              </Reveal>
             )
           )}
         </div>

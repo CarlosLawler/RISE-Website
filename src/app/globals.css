@@ -64,6 +64,40 @@
   }
 }
 
+/* Join page: hovering a gathering or huddle card gives its button a small wiggle to draw the eye.
+   Kept to ~1.5deg because the buttons are wide, so a bigger tilt swings their ends a lot. */
+@keyframes cta-nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: rotate(-1.5deg) scale(1.03);
+  }
+  30% {
+    transform: rotate(1.5deg) scale(1.03);
+  }
+  45% {
+    transform: rotate(-1deg) scale(1.03);
+  }
+  60% {
+    transform: rotate(0.75deg) scale(1.02);
+  }
+  75% {
+    transform: rotate(-0.25deg) scale(1.01);
+  }
+}
+
+.group:hover .cta-nudge {
+  animation: cta-nudge 700ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .cta-nudge {
+    animation: none;
+  }
+}
+
 /* Rolling photo rows (About page) */
 @keyframes marquee {
   from {

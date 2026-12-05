@@ -6,6 +6,7 @@ import { submitConnectForm, type ConnectFormState } from "../../join/actions";
 import { GOOGLE_FORM_LINK, type ConnectFormChoices } from "../../join/connectFormChoices";
 import { interestOptions } from "../../data/joinPage";
 import { onConnectPrefill } from "./connectPrefill";
+import Reveal from "../layout/Reveal";
 
 const inputClass =
   "w-full rounded-md border border-jaguar/15 bg-white px-3 py-2 text-sm text-jaguar outline-none transition placeholder:text-jaguar/40 focus:border-mariner focus:ring-2 focus:ring-mariner/20";
@@ -47,7 +48,8 @@ export default function ConnectForm({ choices }: { choices: ConnectFormChoices }
       aria-labelledby="connect-heading"
       className="scroll-mt-28 px-5 pb-20 pt-10 font-body text-biscay sm:px-8 lg:px-12 lg:pb-28"
     >
-      <div className="mx-auto max-w-6xl">
+      {/* Fades in on scroll */}
+      <Reveal className="mx-auto max-w-6xl">
         <h2 id="connect-heading" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
           Let’s Get You Connected
         </h2>
@@ -145,7 +147,7 @@ export default function ConnectForm({ choices }: { choices: ConnectFormChoices }
             </form>
           )}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

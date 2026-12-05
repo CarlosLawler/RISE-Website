@@ -11,7 +11,11 @@ const START_OFFSET = { below: "0 1rem", left: "-2.5rem 0" };
 
 /**
  * Fades its content in (and drifts it up slightly) the first time it scrolls into view.
- * `delay` (ms) staggers neighbouring items; `from="left"` slides it in from the left instead of from below. Users who prefer reduced motion just see the content.
+ * `delay` (ms) staggers neighbouring items; `from="left"` slides it in from the left instead of from below.
+ * `as="li"` renders a list item (for fading in items of a list).
+ *
+ * Tip: put hover animations on an element inside the Reveal, not on the Reveal itself; its transition
+ * setting would override theirs. Users who prefer reduced motion just see the content.
  *
  * The hidden state is set with inline styles and fully removed once shown, so a revealed wrapper has
  * no opacity/translate left on it. That matters: those would create a new stacking context and could
@@ -21,14 +25,19 @@ export default function Reveal({
   children,
   delay = 0,
   from = "below",
+  as: Tag = "div",
   className,
+  "aria-hidden": ariaHidden,
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   delay?: number;
   from?: keyof typeof START_OFFSET;
+  as?: "div" | "li";
   className?: string;
+  "aria-hidden"?: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  // Typed loosely so the same ref works whether this renders a <div> or an <li>
+  const ref = useRef<HTMLDivElement & HTMLLIElement>(null);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -53,9 +62,10 @@ export default function Reveal({
   }, []);
 
   return (
-    <div
+    <Tag
       ref={ref}
       className={className}
+      aria-hidden={ariaHidden}
       style={
         shown
           ? {
@@ -65,6 +75,6 @@ export default function Reveal({
       }
     >
       {children}
-    </div>
+    </Tag>
   );
 }

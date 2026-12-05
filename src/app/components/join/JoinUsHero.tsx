@@ -24,9 +24,10 @@ export default function JoinUsHero() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+              {/* Both links lift and grow slightly on hover */}
               <Link
                 href="#gatherings"
-                className="text-biscay bg-white rounded-xl px-8 py-3 font-semibold transition-colors hover:bg-gallery focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="text-biscay bg-white rounded-xl px-8 py-3 font-semibold transition-[translate,scale,box-shadow,background-color,color] duration-300 ease-soft hover:-translate-y-0.5 hover:scale-[1.03] motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 hover:shadow-lg hover:bg-gallery focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Find a Gathering
               </Link>
@@ -34,7 +35,7 @@ export default function JoinUsHero() {
               {/* Churches.tsx opens its Discipleship Huddles tab for links to #huddles */}
               <Link
                 href="#huddles"
-                className="font-semibold text-white underline decoration-white/50 underline-offset-4 transition-colors hover:text-portage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="inline-block font-semibold text-white underline decoration-white/50 underline-offset-4 transition-[translate,scale,box-shadow,background-color,color] duration-300 ease-soft hover:-translate-y-0.5 hover:scale-[1.03] motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 hover:text-portage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Find a Huddle
               </Link>

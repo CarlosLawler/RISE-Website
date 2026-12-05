@@ -44,7 +44,8 @@ export default function HuddleFinder() {
                 key={h.id}
                 onClick={() => select(h.id)}
                 className={[
-                  "flex cursor-pointer gap-3 rounded-2xl bg-biscay p-3 text-white transition sm:gap-4",
+                  // group: hovering the card gives its button a small attention wiggle (cta-nudge, globals.css)
+                  "group flex cursor-pointer gap-3 rounded-2xl bg-biscay p-3 text-white transition sm:gap-4",
                   selected ? "ring-4 ring-portage" : "ring-0 hover:ring-2 hover:ring-portage/60",
                 ].join(" ")}
               >
@@ -83,7 +84,7 @@ export default function HuddleFinder() {
                   <a
                     href="#connect"
                     onClick={() => prefillConnectForm({ kind: "huddle", option: h.formOption })}
-                    className="mt-auto inline-flex items-center justify-center rounded-lg bg-white px-3 py-1.5 font-display text-sm font-bold text-jaguar transition-colors hover:bg-gallery focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portage sm:py-2 sm:text-base"
+                    className="cta-nudge mt-auto inline-flex items-center justify-center rounded-lg bg-white px-3 py-1.5 font-display text-sm font-bold text-jaguar transition-colors hover:bg-gallery focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portage sm:py-2 sm:text-base"
                   >
                     Ask About This Huddle
                   </a>

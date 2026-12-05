@@ -16,6 +16,7 @@ import { houseChurches, type Gathering } from "../../data/joinPage";
 import HuddleFinder from "./HuddleFinder";
 import EmptyState from "./EmptyState";
 import { prefillConnectForm } from "./connectPrefill";
+import Reveal from "../layout/Reveal";
 
 type TabId = "house-churches" | "huddles";
 
@@ -105,7 +106,8 @@ function GatheringDetails({ gathering, compact }: { gathering: Gathering; compac
 /** Wide photo + details layout, used when a tab has a single gathering. */
 function FeaturedGatheringCard({ gathering }: { gathering: Gathering }) {
   return (
-    <article className="grid overflow-hidden rounded-3xl bg-biscay text-white shadow-[0_12px_35px_rgba(18,50,95,0.25)] md:grid-cols-2">
+    // group: hovering the card gives its button a small attention wiggle (cta-nudge, globals.css)
+    <article className="group grid overflow-hidden rounded-3xl bg-biscay text-white shadow-[0_12px_35px_rgba(18,50,95,0.25)] md:grid-cols-2">
       <div className="relative aspect-[4/3] md:aspect-auto md:min-h-80">
         <Image
           src={gathering.imageSrc}
@@ -127,7 +129,7 @@ function FeaturedGatheringCard({ gathering }: { gathering: Gathering }) {
         <a
           href="#connect"
           onClick={() => prefillConnectForm({ kind: "gathering", option: gathering.formOption })}
-          className={`${buttonClass} mt-2 px-6 py-3 text-lg`}
+          className={`${buttonClass} cta-nudge mt-2 px-6 py-3 text-lg`}
         >
           Connect With This Gathering
         </a>
@@ -139,7 +141,8 @@ function FeaturedGatheringCard({ gathering }: { gathering: Gathering }) {
 /** Stacked card, used in the 2-column (mobile) / 3-column (desktop) grid. */
 function GatheringCard({ gathering }: { gathering: Gathering }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-biscay text-white shadow-[0_8px_25px_rgba(18,50,95,0.2)] sm:rounded-3xl">
+    // group: hovering the card gives its button a small attention wiggle (cta-nudge, globals.css)
+    <article className="group flex flex-col overflow-hidden rounded-2xl bg-biscay text-white shadow-[0_8px_25px_rgba(18,50,95,0.2)] sm:rounded-3xl">
       <div className="relative aspect-[4/3]">
         <Image
           src={gathering.imageSrc}
@@ -161,7 +164,7 @@ function GatheringCard({ gathering }: { gathering: Gathering }) {
         <a
           href="#connect"
           onClick={() => prefillConnectForm({ kind: "gathering", option: gathering.formOption })}
-          className={`${buttonClass} mt-auto px-3 py-2 text-xs sm:py-2.5 sm:text-sm`}
+          className={`${buttonClass} cta-nudge mt-auto px-3 py-2 text-xs sm:py-2.5 sm:text-sm`}
         >
           <span className="sm:hidden">Connect</span>
           <span className="hidden sm:inline">Connect With This Gathering</span>
@@ -215,88 +218,91 @@ export default function Churches() {
           #gatherings stops 2rem down (scroll-mt-8) and its 2rem top padding adds the rest; id="huddles"
           sits after that padding, so scroll-mt-16 (4rem) puts it in the same spot. */}
       <div id="huddles" className="mx-auto max-w-6xl scroll-mt-16">
-        <SectionHeading id="gatherings-heading">
-          Find Your Community –{" "}
-          {/* Both tab names share one grid cell and cross-fade, so the cell is always as wide as the
-              longer name. That keeps the heading wrapping the same way in both modes, so nothing
-              below it jumps when switching tabs. */}
-          <span className="inline-grid">
-            {tabs.map(({ id, label }) => (
-              <span
-                key={id}
-                aria-hidden={id !== activeId}
-                className={[
-                  "col-start-1 row-start-1 text-mariner transition-opacity duration-300 motion-reduce:transition-none",
-                  id === activeId ? "opacity-100" : "opacity-0",
-                ].join(" ")}
-              >
-                {label}
-              </span>
-            ))}
-          </span>
-        </SectionHeading>
+        {/* The whole section fades in on scroll */}
+        <Reveal>
+          <SectionHeading id="gatherings-heading">
+            Find Your Community –{" "}
+            {/* Both tab names share one grid cell and cross-fade, so the cell is always as wide as the
+                longer name. That keeps the heading wrapping the same way in both modes, so nothing
+                below it jumps when switching tabs. */}
+            <span className="inline-grid">
+              {tabs.map(({ id, label }) => (
+                <span
+                  key={id}
+                  aria-hidden={id !== activeId}
+                  className={[
+                    "col-start-1 row-start-1 text-mariner transition-opacity duration-300 motion-reduce:transition-none",
+                    id === activeId ? "opacity-100" : "opacity-0",
+                  ].join(" ")}
+                >
+                  {label}
+                </span>
+              ))}
+            </span>
+          </SectionHeading>
 
-        {/* Toggle slider */}
-        <div
-          role="tablist"
-          aria-label="Gathering type"
-          className="relative mt-8 grid grid-cols-2 rounded-xl bg-white p-1 shadow-sm"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-biscay transition-transform duration-300 ease-out motion-reduce:transition-none"
-            style={{ transform: `translateX(${activeIndex * 100}%)` }}
-          />
-          {tabs.map(({ id, label, icon: Icon }) => {
-            const selected = id === activeId;
-            return (
-              <button
-                key={id}
-                id={`tab-${id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={`panel-${id}`}
-                onClick={() => setActiveId(id)}
-                className={[
-                  "relative z-10 flex items-center justify-center gap-2 rounded-lg px-2 py-2.5 font-display text-sm font-bold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mariner sm:gap-3 sm:text-base",
-                  selected ? "text-white" : "text-jaguar hover:text-mariner",
-                ].join(" ")}
-              >
-                <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
-                {label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          id={`panel-${activeTab.id}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${activeTab.id}`}
-          // --map-h: the huddle map's height on desktop (used in HuddleFinder.tsx). It shrinks on shorter
-          // windows (never past 31.5rem, never under 18rem) so the switch link below stays on screen while
-          // "Find Your Community" is at the top of the window. The subtracted amount is everything else in
-          // that view: the space above the map, the map's caption, and the link. The heading wraps to two
-          // lines below xl, so lg subtracts more.
-          className="mt-6 lg:[--map-h:min(31.5rem,max(18rem,calc(100svh-27rem)))] xl:[--map-h:min(31.5rem,max(18rem,calc(100svh-23rem)))]"
-        >
-          {/* On desktop both tabs' content is at least as tall as the huddle map card (map + 2.5rem caption
-              + 2px border), so the switch link sits in the same spot in both modes */}
-          <div className="lg:min-h-[calc(var(--map-h)+2.5rem+2px)]">
-            {activeId === "house-churches" ? <HouseChurchList /> : <HuddleFinder />}
+          {/* Toggle slider */}
+          <div
+            role="tablist"
+            aria-label="Gathering type"
+            className="relative mt-8 grid grid-cols-2 rounded-xl bg-white p-1 shadow-sm"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-biscay transition-transform duration-300 ease-out motion-reduce:transition-none"
+              style={{ transform: `translateX(${activeIndex * 100}%)` }}
+            />
+            {tabs.map(({ id, label, icon: Icon }) => {
+              const selected = id === activeId;
+              return (
+                <button
+                  key={id}
+                  id={`tab-${id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`panel-${id}`}
+                  onClick={() => setActiveId(id)}
+                  className={[
+                    "relative z-10 flex items-center justify-center gap-2 rounded-lg px-2 py-2.5 font-display text-sm font-bold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mariner sm:gap-3 sm:text-base",
+                    selected ? "text-white" : "text-jaguar hover:text-mariner",
+                  ].join(" ")}
+                >
+                  <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
+                  {label}
+                </button>
+              );
+            })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setActiveId(otherTab.id)}
-            className="mt-6 inline-flex items-center gap-2 font-display text-lg font-bold text-jaguar underline underline-offset-4 transition-colors hover:text-mariner"
+          <div
+            id={`panel-${activeTab.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${activeTab.id}`}
+            // --map-h: the huddle map's height on desktop (used in HuddleFinder.tsx). It shrinks on shorter
+            // windows (never past 31.5rem, never under 18rem) so the switch link below stays on screen while
+            // "Find Your Community" is at the top of the window. The subtracted amount is everything else in
+            // that view: the space above the map, the map's caption, and the link. The heading wraps to two
+            // lines below xl, so lg subtracts more.
+            className="mt-6 lg:[--map-h:min(31.5rem,max(18rem,calc(100svh-27rem)))] xl:[--map-h:min(31.5rem,max(18rem,calc(100svh-23rem)))]"
           >
-            {activeIndex === 0 ? null : <ArrowLeft aria-hidden="true" className="size-5" />}
-            {otherTab.linkLabel}
-            {activeIndex === 0 ? <ArrowRight aria-hidden="true" className="size-5" /> : null}
-          </button>
-        </div>
+            {/* On desktop both tabs' content is at least as tall as the huddle map card (map + 2.5rem caption
+                + 2px border), so the switch link sits in the same spot in both modes */}
+            <div className="lg:min-h-[calc(var(--map-h)+2.5rem+2px)]">
+              {activeId === "house-churches" ? <HouseChurchList /> : <HuddleFinder />}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setActiveId(otherTab.id)}
+              className="mt-6 inline-flex items-center gap-2 font-display text-lg font-bold text-jaguar underline underline-offset-4 transition-colors hover:text-mariner"
+            >
+              {activeIndex === 0 ? null : <ArrowLeft aria-hidden="true" className="size-5" />}
+              {otherTab.linkLabel}
+              {activeIndex === 0 ? <ArrowRight aria-hidden="true" className="size-5" /> : null}
+            </button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
