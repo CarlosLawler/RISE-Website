@@ -13,7 +13,8 @@ export default async function Join() {
 
    return (
     <main className="bg-wildsand bg-[url('/fabric_plaid.png')] bg-repeat text-jaguar">
-      <NavBar />
+      {/* White nav bar over the navy page opener, so it isn't blue on blue */}
+      <NavBar lightOverId="join-hero" />
       <JoinUsHero/>
       <WhatToExpect/>
       <Churches/>

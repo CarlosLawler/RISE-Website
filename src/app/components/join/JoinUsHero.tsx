@@ -1,11 +1,88 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
+// How far the page scrolls while the opener collapses from full screen to its normal height
+const ROLL_PX = 140;
+
+/**
+ * Tablet and up: the opener fills the whole screen on load (bigger photo, text centered). Over the first
+ * ROLL_PX of scrolling it collapses to its normal height: the photo shrinks and settles, the text moves
+ * up with it, and the content below rises quickly, like a curtain rolling up.
+ *
+ * --open (1 = full screen, 0 = normal) drives the grid's min-height (see the className below). It's set
+ * straight on the element on each scroll frame, so scrolling never re-renders React.
+ *
+ * Because the section's height changes with scroll, two things are handled specially:
+ * - In-page links (e.g. "Find a Gathering"): the browser works out where to scroll before it starts, so
+ *   the opener is collapsed at the moment of the click, before the scroll begins; otherwise the shrink
+ *   during the scroll would make it overshoot. It stays collapsed until that scroll is past the roll.
+ * - Opening the page at a #section: starts collapsed, then scrolls to that section.
+ * Scroll anchoring (the browser nudging the scroll position when content above changes size) is turned
+ * off on this page, since it would cancel the effect.
+ */
 export default function JoinUsHero() {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = ref.current;
+    if (!section) return;
+    const root = document.documentElement;
+    const prevAnchor = root.style.overflowAnchor;
+    root.style.overflowAnchor = "none";
+
+    let frame = 0;
+    let forcedClosed = false;
+    const setOpen = (open: number) => section.style.setProperty("--open", String(open));
+
+    const update = () => {
+      frame = 0;
+      if (forcedClosed && window.scrollY >= ROLL_PX) forcedClosed = false;
+      if (forcedClosed) return setOpen(0);
+      const progress = Math.min(Math.max(window.scrollY / ROLL_PX, 0), 1);
+      // Collapses briskly at first, then eases into its final size
+      setOpen(Math.pow(1 - progress, 2));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    const closeNow = () => {
+      forcedClosed = true;
+      setOpen(0);
+    };
+    // Capture phase, so this runs before the browser starts scrolling to the link's target
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.("a[href*='#']");
+      if (link instanceof HTMLAnchorElement && link.pathname === window.location.pathname && link.hash) closeNow();
+    };
+
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      closeNow();
+      target.scrollIntoView();
+    } else {
+      update();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onClick, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick, true);
+      root.style.overflowAnchor = prevAnchor;
+    };
+  }, []);
+
   return (
-    // Top padding clears the fixed nav bar; it's the same navy, so the two blend together
-    <section className="overflow-hidden bg-biscay pt-28">
-      <div className="mx-auto grid max-w-[1440px] md:min-h-[500px] md:grid-cols-[48%_52%]">
+    // Top padding clears the fixed nav bar (which is white over this section; see join/page.tsx).
+    // --open starts at 1 so the first paint is already full screen.
+    <section ref={ref} id="join-hero" className="overflow-hidden bg-biscay pt-28 [--open:1]">
+      {/* Tablet+: at least 500px tall, plus however much more it takes to fill the screen, scaled by --open.
+          The photo column stretches with it (bigger photo) and the text stays vertically centered. */}
+      <div className="mx-auto grid max-w-[1440px] md:min-h-[calc(500px+max(0px,100svh-7rem-500px)*var(--open))] md:grid-cols-[48%_52%]">
         {/* Hero copy */}
         <div className="relative z-10 flex items-center px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:px-20">
           <div className="max-w-xl font-body text-white">
