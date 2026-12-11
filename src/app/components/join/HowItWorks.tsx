@@ -1,5 +1,6 @@
 import { Fragment } from "react";
-import { ClipboardPen, Droplet, HouseHeart, PhoneCall, type LucideIcon } from "lucide-react";
+import { ClipboardPen, HouseHeart, PhoneCall, type LucideIcon } from "lucide-react";
+import RiseDrop from "../layout/RiseDrop";
 import Reveal from "../layout/Reveal";
 
 type Step = { title: string; description: string; icon: LucideIcon };
@@ -74,7 +75,7 @@ export default function HowItWorks() {
         {/* Divider with the water drop from the RISE logo mark */}
         <div aria-hidden className="mx-auto mt-14 flex max-w-md items-center gap-3 text-biscay">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-biscay" />
-          <Droplet className="h-5 w-5 fill-current" strokeWidth={0} />
+          <RiseDrop className="h-5 w-5" />
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-biscay" />
         </div>
       </div>

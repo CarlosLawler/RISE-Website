@@ -2,12 +2,12 @@ import {
   Baby,
   BookOpen,
   Church,
-  Droplet,
   HandHeart,
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "../layout/Reveal";
+import RiseDrop from "../layout/RiseDrop";
 
 type Expectation = {
   title: string;
@@ -31,7 +31,7 @@ const expectations: Expectation[] = [
   {
     title: "Biblical Teaching",
     description:
-      "Each gathering includes purposeful, pastorally led teaching that grounds us in Scripture and leads us deeper in following Jesus.",
+      "Each gathering includes purposeful, pastorally led teaching and discussion that grounds us in Scripture and leads us deeper in following Jesus.",
     icon: BookOpen,
   },
   {
@@ -105,10 +105,7 @@ export default function WhatToExpect() {
         >
           <span className="h-px w-20 bg-gradient-to-r from-transparent to-mariner sm:w-44" />
 
-          <Droplet
-            className="size-6 fill-mariner text-mariner"
-            strokeWidth={1.5}
-          />
+          <RiseDrop className="size-6 text-mariner" />
 
           <span className="h-px w-20 bg-gradient-to-l from-transparent to-mariner sm:w-44" />
         </div>
